@@ -1,0 +1,48 @@
+## Vercel Speed Insights Installation
+
+Successfully installed and configured Vercel Speed Insights for this Vite + React project.
+
+### Changes Made
+
+**Modified Files:**
+- `frontend/package.json` - Added `@vercel/speed-insights` v2.0.0 to dependencies
+- `frontend/package-lock.json` - Updated lockfile with new dependency
+- `frontend/src/main.jsx` - Imported and called `injectSpeedInsights()` function
+
+### Implementation Details
+
+Following the official Vercel Speed Insights documentation (fetched from https://vercel.com/docs/speed-insights/quickstart), I implemented the Vite-specific installation:
+
+1. **Package Installation**: Installed `@vercel/speed-insights` using npm
+2. **Integration**: Added `injectSpeedInsights()` function call in the main entry file (`src/main.jsx`)
+3. **Framework-Specific Approach**: For Vite projects, the documentation recommends calling `injectSpeedInsights()` directly in the main entry file rather than using a component
+
+### Code Changes in main.jsx
+
+```javascript
+import { injectSpeedInsights } from '@vercel/speed-insights'
+
+injectSpeedInsights()
+```
+
+The function is called before the React root is created, ensuring Speed Insights tracking is initialized early in the application lifecycle.
+
+### Verification Steps Completed
+
+✅ Build completed successfully with no errors
+✅ Linter run on modified files - no new errors introduced
+✅ Package dependencies installed correctly
+✅ Lock file updated appropriately
+
+### Next Steps for Full Activation
+
+To enable Speed Insights data collection in production:
+1. Enable Speed Insights in your Vercel project dashboard
+2. Deploy the application to Vercel
+3. After deployment, performance metrics will be visible in the Speed Insights dashboard
+
+### Notes
+
+- The implementation follows the official Vite/Vanilla JS pattern from Vercel's documentation
+- Pre-existing linting issues in other files (App.jsx and KHQRDisplay.jsx) were not modified as they are unrelated to this implementation
+- The Speed Insights script will only send data when deployed on Vercel's platform
